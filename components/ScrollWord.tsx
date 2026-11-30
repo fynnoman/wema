@@ -80,10 +80,10 @@ function Word({
   return (
     <motion.span
       style={disabled ? undefined : { opacity, y }}
-      className="inline-block whitespace-pre"
+      className="inline-block max-w-full [overflow-wrap:anywhere]"
     >
       {word}
-      {trailing ? " " : ""}
+      {trailing ? " " : ""}
     </motion.span>
   );
 }

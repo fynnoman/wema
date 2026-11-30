@@ -243,11 +243,11 @@ export default function Unternehmen() {
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="mt-14 grid grid-cols-2 items-center gap-y-10 border-t border-[color:var(--color-line)] pt-14 md:grid-cols-5">
+            <div className="mt-14 grid grid-cols-1 items-center gap-y-8 border-t border-[color:var(--color-line)] pt-14 sm:grid-cols-5 sm:gap-y-10">
               {["Holcim", "Schwenk Beton", "Godel Beton", "Heidelberger Zement", "Dyckerhoff"].map((name) => (
                 <div
                   key={name}
-                  className="font-display text-2xl text-[color:var(--color-ink)] md:text-3xl text-center"
+                  className="font-display text-2xl text-[color:var(--color-ink)] text-center md:text-3xl"
                 >
                   {name}
                 </div>
@@ -289,11 +289,11 @@ function Kenn({
   value: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <div className="font-display text-2xl leading-none text-[color:var(--color-ink)]">
         {value}
       </div>
-      <div className="mt-2 text-[10px] uppercase tracking-[0.24em] text-[color:var(--color-muted)]">
+      <div className="mt-2 text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-muted)] md:tracking-[0.24em]">
         {label}
       </div>
     </div>

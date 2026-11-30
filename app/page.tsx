@@ -54,7 +54,7 @@ export default function Home() {
               <div className="mt-14 grid grid-cols-2 gap-6 border-t border-[color:var(--color-line)] pt-10">
                 <Metric
                   label={<T de="Gegründet" en="Founded" />}
-                  value={<CountUp to={SITE.gruendung} />}
+                  value={<CountUp to={SITE.gruendung} noGroup />}
                 />
                 <Metric
                   label={<T de="Recyclinganlagen" en="Recycling plants" />}
@@ -256,11 +256,11 @@ function Metric({
   value: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <div className="font-display text-3xl leading-none text-[color:var(--color-ink)] md:text-5xl">
         {value}
       </div>
-      <div className="mt-3 text-[10px] uppercase tracking-[0.24em] text-[color:var(--color-muted)]">
+      <div className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-muted)] md:tracking-[0.24em]">
         {label}
       </div>
     </div>

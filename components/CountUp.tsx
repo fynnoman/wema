@@ -10,6 +10,7 @@ type Props = {
   suffix?: string;
   prefix?: string;
   format?: (n: number) => string;
+  noGroup?: boolean;
   className?: string;
 };
 
@@ -20,15 +21,17 @@ export default function CountUp({
   suffix = "",
   prefix = "",
   format,
+  noGroup = false,
   className,
 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15%" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const mv = useMotionValue(from);
   const spring = useSpring(mv, {
-    damping: 26,
-    stiffness: 60,
-    mass: 0.8,
+    damping: 22,
+    stiffness: 140,
+    mass: 0.6,
+    restDelta: 0.5,
   });
   const [display, setDisplay] = useState(from);
 
@@ -42,7 +45,9 @@ export default function CountUp({
 
   const rendered = format
     ? format(display)
-    : display.toLocaleString("de-DE");
+    : noGroup
+      ? String(display)
+      : display.toLocaleString("de-DE");
 
   return (
     <span ref={ref} className={className}>

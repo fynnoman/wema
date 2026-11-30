@@ -74,7 +74,7 @@ export default function Leistungen() {
           <div className="grid gap-14 md:grid-cols-[1fr_1fr]">
             <ScrollWord
               as="h2"
-              className="font-display text-4xl leading-[1.02] tracking-tight text-[color:var(--color-ink)] md:text-6xl"
+              className="font-display text-[32px] leading-[1.05] tracking-tight text-[color:var(--color-ink)] [hyphens:auto] [word-break:break-word] sm:text-4xl md:text-6xl md:[hyphens:none] md:[word-break:normal]"
               text="Fünf Bereiche. Ein Anspruch. Aus einer Hand seit neunzehnhundertdreiundfünfzig."
               textEn="Five fields. One standard. From one source since nineteen-fifty-three."
               intensity={0.9}
@@ -123,11 +123,11 @@ function MetricPage({
   value: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <div className="font-display text-3xl leading-none text-[color:var(--color-ink)] md:text-5xl">
         {value}
       </div>
-      <div className="mt-3 text-[10px] uppercase tracking-[0.24em] text-[color:var(--color-muted)]">
+      <div className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-muted)] md:tracking-[0.24em]">
         {label}
       </div>
     </div>
