@@ -23,7 +23,7 @@ export default function Hero() {
   return (
     <section
       ref={ref}
-      className="relative h-[100svh] w-full overflow-hidden bg-[#0a1522]"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#0a1522]"
     >
       <motion.div
         style={{ y, scale }}
@@ -57,7 +57,7 @@ export default function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-between px-6 pt-32 pb-14 text-white md:px-10 md:pt-40 md:pb-16"
+        className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-between gap-10 px-6 pt-28 pb-10 text-white md:px-10 md:pt-40 md:pb-16"
       >
         <div className="grid gap-16 md:grid-cols-[1.4fr_1fr] md:items-start">
           <div className="max-w-4xl">
@@ -155,23 +155,26 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 1.0 }}
-          className="flex items-end justify-between gap-8 text-white/70"
+          className="flex flex-col gap-6 text-white/70 md:flex-row md:items-end md:justify-between md:gap-8"
         >
-          <div className="flex items-center gap-4 md:hidden">
-            <MobileMetric
-              value={String(SITE.gruendung)}
-              label={en ? "Founded" : "Gegründet"}
-            />
-            <span className="h-6 w-px bg-white/20" />
-            <MobileMetric
-              value="1.000+"
-              label={en ? "Plants" : "Anlagen"}
-            />
-            <span className="h-6 w-px bg-white/20" />
-            <MobileMetric
-              value="1.000 m²"
-              label={en ? "Shop floor" : "Halle"}
-            />
+          <div className="relative border-l-2 border-[color:var(--color-nav-4)] bg-[color:var(--color-nav-1)]/40 p-5 backdrop-blur-sm md:hidden">
+            <div className="mono absolute -top-2 left-4 bg-[#0a1522] px-2 text-[9px] uppercase tracking-[0.32em] text-[color:var(--color-nav-4)]">
+              {en ? "Plant facts" : "Werksdaten"}
+            </div>
+            <div className="grid grid-cols-3 gap-4">
+              <MobileMetric
+                value={String(SITE.gruendung)}
+                label={en ? "Founded" : "Gegründet"}
+              />
+              <MobileMetric
+                value="1.000+"
+                label={en ? "Plants" : "Anlagen"}
+              />
+              <MobileMetric
+                value="1.000 m²"
+                label={en ? "Shop floor" : "Halle"}
+              />
+            </div>
           </div>
 
           <div className="hidden items-center gap-4 md:flex">
@@ -210,12 +213,12 @@ function MetricRow({ label, value }: { label: string; value: string }) {
 
 function MobileMetric({ value, label }: { value: string; label: string }) {
   return (
-    <div>
-      <div className="font-display text-base leading-none text-white">
-        {value}
-      </div>
-      <div className="mt-1 text-[9px] uppercase tracking-[0.24em] text-white/60">
+    <div className="min-w-0">
+      <div className="text-[9px] uppercase tracking-[0.22em] text-white/60">
         {label}
+      </div>
+      <div className="font-display mt-1.5 text-lg leading-none tracking-tight text-white">
+        {value}
       </div>
     </div>
   );
